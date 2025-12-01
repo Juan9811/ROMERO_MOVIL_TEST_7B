@@ -6,12 +6,12 @@ import { Vehiculo } from "../models/vehiculo";
 // Pantalla Paso 2: Resumen de todos los datos ingresados
 interface PropiedadesPantallaResumenVehiculo {
   vehiculo: Vehiculo;
-  onReset: () => void;
+  onRegistrar: () => void;
 }
 
 export const PantallaResumenVehiculo: React.FC<
   PropiedadesPantallaResumenVehiculo
-> = ({ vehiculo, onReset }) => {
+> = ({ vehiculo, onRegistrar }) => {
   return (
     <View style={estilos.contenedor}>
       <Text style={estilos.titulo}>Registro de un vehículo - Paso 3 de 3</Text>
@@ -47,7 +47,7 @@ export const PantallaResumenVehiculo: React.FC<
         <Text style={estilos.valor}>{vehiculo.tipoGasolina}</Text>
       </View>
 
-      <BotonFormulario titulo="Empezar de nuevo" alPresionar={onReset} />
+      <BotonFormulario titulo="Registrar" alPresionar={onRegistrar} />
     </View>
   );
 };
