@@ -14,6 +14,7 @@ export default function App() {
     mostrarLista,
     actualizarCampo,
     siguientePaso,
+    pasoAnterior,
     registrarVehiculo,
     reiniciar,
   } = useFormularioVehiculo();
@@ -40,12 +41,14 @@ export default function App() {
               vehiculo={vehiculo}
               onChange={actualizarCampo}
               onNext={siguientePaso}
+              onBack={pasoAnterior}
             />
           )}
           {paso === 2 && (
             <PantallaResumenVehiculo
               vehiculo={vehiculo}
               onRegistrar={registrarVehiculo}
+              onBack={pasoAnterior}
             />
           )}
         </>

@@ -7,11 +7,12 @@ import { Vehiculo } from "../models/vehiculo";
 interface PropiedadesPantallaResumenVehiculo {
   vehiculo: Vehiculo;
   onRegistrar: () => void;
+  onBack: () => void;
 }
 
 export const PantallaResumenVehiculo: React.FC<
   PropiedadesPantallaResumenVehiculo
-> = ({ vehiculo, onRegistrar }) => {
+> = ({ vehiculo, onRegistrar, onBack }) => {
   return (
     <View style={estilos.contenedor}>
       <Text style={estilos.titulo}>Registro de un vehículo - Paso 3 de 3</Text>
@@ -47,6 +48,11 @@ export const PantallaResumenVehiculo: React.FC<
         <Text style={estilos.valor}>{vehiculo.tipoGasolina}</Text>
       </View>
 
+      <BotonFormulario
+        titulo="Regresar"
+        alPresionar={onBack}
+        variante="secundario"
+      />
       <BotonFormulario titulo="Registrar" alPresionar={onRegistrar} />
     </View>
   );

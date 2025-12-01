@@ -23,6 +23,7 @@ export const useFormularioVehiculo = () => {
   };
 
   const siguientePaso = () => irAlPaso(paso + 1);
+  const pasoAnterior = () => irAlPaso(paso - 1);
 
   const registrarVehiculo = () => {
     setVehiculosRegistrados((anterior) => [...anterior, vehiculo]);
@@ -42,6 +43,7 @@ export const useFormularioVehiculo = () => {
     mostrarLista,
     actualizarCampo,
     siguientePaso,
+    pasoAnterior,
     registrarVehiculo,
     reiniciar,
   };

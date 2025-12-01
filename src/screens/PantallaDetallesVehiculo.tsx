@@ -9,11 +9,12 @@ interface PropiedadesPantallaDetallesVehiculo {
   vehiculo: Vehiculo;
   onChange: (campo: keyof Vehiculo, valor: string) => void;
   onNext: () => void;
+  onBack: () => void;
 }
 
 export const PantallaDetallesVehiculo: React.FC<
   PropiedadesPantallaDetallesVehiculo
-> = ({ vehiculo, onChange, onNext }) => {
+> = ({ vehiculo, onChange, onNext, onBack }) => {
   // Validación: todos los campos del paso 1 deben estar completos
   const esValido =
     vehiculo.placa.trim() !== "" &&
@@ -48,6 +49,11 @@ export const PantallaDetallesVehiculo: React.FC<
         valor={vehiculo.tipoGasolina}
         alCambiarTexto={(texto) => onChange("tipoGasolina", texto)}
         marcadorPosicion="Ej: Super"
+      />
+      <BotonFormulario
+        titulo="Regresar"
+        alPresionar={onBack}
+        variante="secundario"
       />
       <BotonFormulario
         titulo="Continuar"
