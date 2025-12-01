@@ -8,3 +8,13 @@ export interface Vehiculo {
   año: string;
   tipoGasolina: string;
 }
+
+// Objeto inicial vacío (similar a emptyPerson en el ejemplo proporcionado)
+export const vehiculoVacio: Vehiculo = {
+  marca: "",
+  modelo: "",
+  placa: "",
+  nombreDueño: "",
+  año: "",
+  tipoGasolina: "",
+};

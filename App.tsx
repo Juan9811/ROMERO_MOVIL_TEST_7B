@@ -1,12 +1,23 @@
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, SafeAreaView } from "react-native";
+import { useFormularioVehiculo } from "./src/state/useFormularioVehiculo";
+import { PantallaDatosVehiculo } from "./src/screens/PantallaDatosVehiculo";
 
 export default function App() {
+  const { vehiculo, paso, actualizarCampo, siguientePaso } =
+    useFormularioVehiculo();
+
   return (
-    <View style={estilos.contenedor}>
-      <Text style={estilos.texto}>Sistema de Registro de Vehículos</Text>
+    <SafeAreaView style={estilos.contenedor}>
       <StatusBar style="auto" />
-    </View>
+      {paso === 0 && (
+        <PantallaDatosVehiculo
+          vehiculo={vehiculo}
+          onChange={actualizarCampo}
+          onNext={siguientePaso}
+        />
+      )}
+    </SafeAreaView>
   );
 }
 
@@ -14,11 +25,5 @@ const estilos = StyleSheet.create({
   contenedor: {
     flex: 1,
     backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  texto: {
-    fontSize: 20,
-    fontWeight: "bold",
   },
 });
