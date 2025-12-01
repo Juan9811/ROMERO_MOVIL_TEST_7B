@@ -3,9 +3,10 @@ import { StyleSheet, SafeAreaView } from "react-native";
 import { useFormularioVehiculo } from "./src/state/useFormularioVehiculo";
 import { PantallaDatosVehiculo } from "./src/screens/PantallaDatosVehiculo";
 import { PantallaDetallesVehiculo } from "./src/screens/PantallaDetallesVehiculo";
+import { PantallaResumenVehiculo } from "./src/screens/PantallaResumenVehiculo";
 
 export default function App() {
-  const { vehiculo, paso, actualizarCampo, siguientePaso } =
+  const { vehiculo, paso, actualizarCampo, siguientePaso, reiniciar } =
     useFormularioVehiculo();
 
   return (
@@ -24,6 +25,9 @@ export default function App() {
           onChange={actualizarCampo}
           onNext={siguientePaso}
         />
+      )}
+      {paso === 2 && (
+        <PantallaResumenVehiculo vehiculo={vehiculo} onReset={reiniciar} />
       )}
     </SafeAreaView>
   );
